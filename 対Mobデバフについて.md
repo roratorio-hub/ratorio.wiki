@@ -1,5 +1,5 @@
 `roro/m/js/mobconfdebuf.js` でデバフ状態を選択させて  
-`roro/m/js/mob.js` や `ro4/m/js/head.js` でデバフ状態に応じた計算を行っている
+`roro/m/js/mob.js`、 `ro4/m/js/head.js`、`ro4/m/js/hmjob.js` などでデバフ状態に応じた計算を行っている
 
 ### mobconfdebuf.js
 ```
