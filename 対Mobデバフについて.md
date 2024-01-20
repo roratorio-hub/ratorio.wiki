@@ -22,7 +22,7 @@ MobConfDebufOBJSorted[MobConfDebufOBJSorted.length] = MobConfDebufOBJ[MOB_CONF_D
 
 ### mob.js
 
-Mobのステータスに影響する処理は `GetMobDataParameters()` に書く
+Mobのステータスに影響する処理は `GetMobDataParameters()` に書く  
 書く場所を間違えると効果が発揮されないので以下のようなコメントを頼りに  
 適切な定義場所を探して書くこと
 
