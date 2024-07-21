@@ -363,27 +363,13 @@ dmgUnitArray[idxUnit] = BattleCalc999Core(
 
 # BattleCalc999Core() @head.js:6214
 
-- 
+- 物理ダメージ = Math.floor( 最終ATK * (100% - ディフェンダー軽減率) )
 
 <details>
 
 ```
 // 「アシッドデモンストレーション」
 case SKILL_ID_ACID_DEMONSTRATION:
-case SKILL_ID_FIRE_EXPANSION:
-	/*	
-		w_HIT : ダメージ計算で参照される命中率.
-		w_HIT_HYOUJI : 命中率の表記. ダメージ計算では参照されない.
-		wCast : 
-		n_Delay[2] : ディレイ
-		wHITsuu : ヒット数. 最終ダメージがこの数だけヒットする. 
-		n_PerfectHIT_DMG : 
-		n_Enekyori : 遠距離攻撃フラグ
-		n_A_Weapon_zokusei: 攻撃属性
-		n_A_DMG[i] : 素殴りダメージ. つまり物理ダメージ基準値 i={0:最小, 1:平均, 2:最大}
-		n_A_MATK[i] : 1倍魔法ダメージ. コールドボルトLv1と同じダメージ i={0:最小, 1:平均, 2:最大}
-
-	*/
 	w_HIT = 100;
 	w_HIT_HYOUJI = 100;
 	wCast = 400 * n_A_ActiveSkillLV;
@@ -393,13 +379,6 @@ case SKILL_ID_FIRE_EXPANSION:
 	n_A_Weapon_zokusei = 0;
 	wHITsuu = n_A_ActiveSkillLV;
 
-	if(n_A_ActiveSkill==SKILL_ID_FIRE_EXPANSION){
-		wCast = 2000;
-		n_Delay[0] = 1;
-		n_Delay[2] = 500;
-		wHITsuu = attackMethodConfArray[0].GetOptionValue(0);
-		if(wHITsuu <5) wHITsuu = 5;
-	}
 	// 物理ダメージ基準値 算出
 	var w1 = [0,0,0];
 	for(var i=0;i<=2;i++){
@@ -420,6 +399,8 @@ case SKILL_ID_FIRE_EXPANSION:
 
 # ApplyMagicalSpecializeMonster() @head.js:11003
 
+- S.Matk適用後ダメージ = Math.floor( 最終MATK * (100% + S.Matk%) )
+
 <details>
 
 ```
@@ -436,6 +417,11 @@ function ApplyMagicalSpecializeMonster(charaData, specData, mobData, dmg) {
 
 
 # ApplyResistElement() @head.js:12020
+
+- サイズ耐性適用後ダメージ = Math.floor( S.Matk適用後ダメージ * (100% - サイズ耐性) )
+- 一般耐性適用後ダメージ = Math.floor( サイズ耐性適用後ダメージ * (100% - 一般耐性) )
+- 属性耐性・物理耐性適用後ダメージ = Math.floor( 一般耐性適用後ダメージ * (100% - 属性耐性% - 物理耐性%) )
+- 魔法ダメージ = Math.floor( 属性耐性・物理耐性適用後ダメージ * (100% - 属性MOB耐性%) )
 
 <details>
 
@@ -464,6 +450,7 @@ function ApplyResistElement(mobData, dmg) {
 	}
 	dmg -= ROUNDDOWN(dmg * wX / 100);
 
+	wX = 0;
 	// 敵が対プレイヤーの場合、対プレイヤー設定欄の属性耐性を適用
 	if(mobData[0] == MONSTER_ID_PLAYER){
 
