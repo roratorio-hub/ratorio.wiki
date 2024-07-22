@@ -408,9 +408,48 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 ```
 </details>
 
-# ApplyElementRatio
+# ApplyElementRatio() @head.js:21563
 
-- 属性相性適用後ダメージ = 一般特化適用済み武器ATK * 念属性相性
+- 属性相性適用後 武器ATK = Math.floor( 一般特化適用済み武器ATK * 属性倍率 )
+
+<details>
+
+```
+function ApplyElementRatio(mobData, wpnAtk, elmId){
+
+	var elmRatio = zokusei[mobData[18]][elmId];
+
+	// 属性場の適用
+	if(g_confDataNizi[CCharaConfNizi.CONF_ID_ZOKUSEIBA_LEVEL] >= 1){
+
+		var baizok = [0,10,14,17,19,20];
+
+		// 火属性武器、かつ、ボルケーノ
+		if(n_A_Weapon_zokusei == ELM_ID_FIRE
+			&& g_confDataNizi[CCharaConfNizi.CONF_ID_ZOKUSEIBA_SHURUI] == CCharaConfNizi.CONF_ID_ZOKUSEIBA_SHURUI_VOLCANO) {
+			elmRatio += baizok[g_confDataNizi[CCharaConfNizi.CONF_ID_ZOKUSEIBA_LEVEL]];
+		}
+
+		// 水属性武器、かつ、デリュージ
+		if(n_A_Weapon_zokusei == ELM_ID_WATER
+			&& g_confDataNizi[CCharaConfNizi.CONF_ID_ZOKUSEIBA_SHURUI] == CCharaConfNizi.CONF_ID_ZOKUSEIBA_SHURUI_DELUGE) {
+			elmRatio += baizok[g_confDataNizi[CCharaConfNizi.CONF_ID_ZOKUSEIBA_LEVEL]];
+		}
+
+		// 風属性武器、かつ、バイオレントゲイル
+		if(n_A_Weapon_zokusei == ELM_ID_WIND
+			&& g_confDataNizi[CCharaConfNizi.CONF_ID_ZOKUSEIBA_SHURUI] == CCharaConfNizi.CONF_ID_ZOKUSEIBA_SHURUI_VIOLENT_GALE) {
+			elmRatio += baizok[g_confDataNizi[CCharaConfNizi.CONF_ID_ZOKUSEIBA_LEVEL]];
+		}
+	}
+
+	var w = wpnAtk;
+	w += ROUNDDOWN(w * elmRatio / 100);
+
+	return w;
+ }
+```
+</details>
 
 # ApplyResistElement() @head.js:12020
 
