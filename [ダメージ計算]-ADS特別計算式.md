@@ -356,8 +356,6 @@ return Math.floor(dmg);
 ```
 </details>
 
-
-
 # BattleCalc999Body() @head.js:743
 
 <details>
@@ -405,7 +403,26 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 		dmgUnitArray[idxUnit][idx] = ApplyResistElement(mobData, dmgUnitArray[idxUnit][idx]);
 	}
 }
+```
+</details>
 
+# ApplyElementRatio
+
+- 属性相性適用後ダメージ = 一般特化適用済み武器ATK * 念属性相性
+
+# ApplyResistElement() @head.js:12020
+
+- サイズ耐性適用後ダメージ = Math.floor( S.Matk適用後ダメージ * (100% - サイズ耐性) )
+- 一般耐性適用後ダメージ = Math.floor( サイズ耐性適用後ダメージ * (100% - 一般耐性) )
+- 属性耐性・物理耐性適用後ダメージ = Math.floor( 一般耐性適用後ダメージ * (100% - 属性耐性% - 物理耐性%) )
+- 魔法ダメージ = Math.floor( 属性耐性・物理耐性適用後ダメージ * (100% - 属性MOB耐性%) )
+
+
+# BattleCalc999Body() @head.js:800
+
+<details>
+
+```
 //----------------------------------------------------------------
 //
 // 素手ＡＴＫの加算
@@ -427,20 +444,8 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 		dmgUnitArray[idxUnit][idx] = ApplyPAtkAmplify(dmgUnitArray[idxUnit][idx]);
 	}
 }
-
-//----------------------------------------------------------------
-//
-// 修練ＡＴＫの加算
-//
-//----------------------------------------------------------------
-for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-		dmgUnitArray[idxUnit][idx] += battleCalcInfo.masteryAtk;
-	}
-}
 ```
 </details>
-
 
 # BattleCalc999Body() @head.js:900
 
