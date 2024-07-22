@@ -2,7 +2,7 @@
 
 # calc() @head.js:19722
 
-- サイズ相性
+- サイズ補正%
 - STRボーナス = Math.floor( Power( Math.floor( STR合計値 / 10 ), 2 ) / 3 )
 
 <details>
@@ -26,14 +26,12 @@ w_BONUS = Math.floor(w_BONUS * w_BONUS / 3);
 </details>
 
 # calc() @head.js:19792
+
+- 精錬ATK
+
 <details>
 
 ```
-//--------------------------------
-// 各種武器ATKの取得
-//--------------------------------
-
-// 右手系列
 refineAtk = charaData[CHARA_DATA_INDEX_REFINE_ATK];
 wBukiAtk = GetWeaponAtk(w_STRDEX, w_BONUS, n_A_WeaponType, n_A_WeaponLV, n_A_Weapon_ATK, wCSize,
 						refineAtk, n_A_WeaponLV_Minplus, n_A_WeaponLV_Maxplus, tsuchifuAtkRate,
@@ -41,7 +39,24 @@ wBukiAtk = GetWeaponAtk(w_STRDEX, w_BONUS, n_A_WeaponType, n_A_WeaponLV, n_A_Wea
 ```
 </details>
 
+# GetWeaponAtk() @head.js:20450
+
+- STRペナルティ = Max(0, Math.floor(武器ATK * 2 / 3) - Math.floor( Power( Math.floor(STR合計値/10), 2 ) * 4 / 武器Lv ))
+- 武器固有ATK = Math.floor( 武器ATK * (100 + 武器Lv * 10)/100 )
+- 基礎武器ATK = Max(0, 武器固有ATK - STRペナルティ)
+- 過剰精錬適用後ATK = 基礎武器ATK + 過剰精錬加算値　※十分なDEXが振ってあれば最小、最大、平均は等しいのでここでは簡略表示している
+- 実武器ATK = Math.floor( ( 過剰精錬適用後ATK + STR合計値 + STRボーナス + 精錬ATK ) * (100% + 土符強化%) )
+- サイズ補正済みATK = Math.floor( 実武器ATK * サイズ補正% )
+- 武器攻撃力増加済みATK = Math.floor( サイズ補正済みATK * (100% + 武器攻撃力増加%) )
+
+<details>
+
+```
+```
+</details>
+
 # calc() @head.js:19873
+
 <details>
 
 ```
