@@ -264,6 +264,94 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 
 </details>
 
+# ApplyPhysicalSpecializeMonster() @head.js:21864
+
+<details>
+
+```
+//--------------------------------
+// 種族特化
+//--------------------------------
+var w = 100;
+
+// 対プレイヤーでない場合
+if (mobData[0] != MONSTER_ID_PLAYER) {
+	// 種族特化をそのまま適用
+	w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_RACE_SOLID + mobData[19]];
+	// 人間形（プレイヤー除く）の適用
+	if (mobData[19] == RACE_ID_HUMAN) {
+		w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_RACE_HUMAN_NOT_PLAYER];
+	}
+}
+// 対プレイヤーの場合
+else {
+	// 対プレイヤー特化の適用
+	w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_PLAYER_ALL];
+	// 対プレイヤー設定の種族に基づき、参照値を変更
+	switch (n_B_TAISEI[MOB_CONF_PLAYER_ID_SHUZOKU]) {
+		// 種族が人間に設定されている場合は、人間特化を適用
+		case MOB_CONF_PLAYER_ID_SHUZOKU_HUMAN:
+			w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_RACE_HUMAN];
+			w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_PLAYER_HUMAN];
+			break;
+
+		// 種族がドラムに設定されている場合は、ドラム特化を適用
+		case MOB_CONF_PLAYER_ID_SHUZOKU_DORAM:
+			w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_PLAYER_DORAM];
+			break;
+	}
+}
+dmg = Math.floor(dmg * w / 100);
+
+//--------------------------------
+// サイズ特化
+//--------------------------------
+var w = 100;
+// 対プレイヤーでない場合
+if (mobData[0] != MONSTER_ID_PLAYER) {
+	// モンスターのサイズ定義に従い、そのまま適用
+	w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_SIZE_SMALL + mobData[17]];
+}
+// 対プレイヤーの場合
+else {
+	// 対プレイヤー設定の種族に基づき、参照値を変更
+	switch (n_B_TAISEI[MOB_CONF_PLAYER_ID_SHUZOKU]) {
+		// 種族が人間に設定されている場合は、中型特化を適用
+		case MOB_CONF_PLAYER_ID_SHUZOKU_HUMAN:
+			w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_SIZE_MEDIUM];
+			break;
+		// 種族がドラムに設定されている場合は、小型特化を適用
+		case MOB_CONF_PLAYER_ID_SHUZOKU_DORAM:
+			w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_SIZE_SMALL];
+			break;
+	}
+}
+dmg = Math.floor(dmg * w / 100);
+
+//--------------------------------
+// 属性特化
+//--------------------------------
+w = n_tok[40+Math.floor(mobData[18] / 10)];
+dmg = Math.floor(dmg * (100+w) /100);
+
+
+// ボス／一般特化
+w = 0;
+if(mobData[20] == 1) {
+	w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_BOSS];
+}
+else {
+	w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP_NOTBOSS];
+}
+w += n_tok[ITEM_SP_PHYSICAL_DAMAGE_UP];
+dmg = Math.floor(dmg * (100+w) /100);
+
+return Math.floor(dmg);
+
+```
+</details>
+
+
 # BattleCalc999Body() @head.js:743
 
 <details>
