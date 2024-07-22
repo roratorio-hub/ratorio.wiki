@@ -627,6 +627,8 @@ case SKILL_ID_ACID_DEMONSTRATION:
   - 武器種が弓,銃の場合は精錬ボーナスが無い
 - MATKペナルティ = max(0, floor( 武器固有MATK * 2 / 3) - floor( power(floor(合計INT / 5), 2) / 武器Lv ))
 - 最小武器MATK = floor((武器固有MATK * 5 + 合計DEX * (武器Lv * 2 + 12)) / 15) - MATKペナルティ + 過剰精錬MATKボーナス
+  - 武器固有MATK が 0 の場合は 0
+  - 武器種が弓,銃の場合は過剰精錬ボーナスが無い
 - SPL適用後素手MATK = 素手MATK + SPL * 5
 - 合計MATK = 最小武器MATK + SPL適用後素手MATK
 - 最終MATK = 合計MATK + 装備MATK加算値
