@@ -622,7 +622,7 @@ case SKILL_ID_ACID_DEMONSTRATION:
 ## StAllCalc() @foot.js:4934
 
 - INTボーナス = floor(合計INT / 7)
-- 素手MATK = 合計INT + floor( (power(INTボーナス,2) * 5 + 合計DEX * 3 + 合計LUK * 5) )
+- 素手MATK = 合計INT + floor( (power(INTボーナス,2) * 5 + 合計DEX * 3 + 合計LUK * 5) / 15 )
 - 武器固有MATK = 武器MATK + 精錬ボーナス 
   - 武器種が弓,銃の場合は精錬ボーナスが無い
 - MATKペナルティ = max(0, floor( 武器固有MATK * 2 / 3) - floor( power(floor(合計INT / 5), 2) / 武器Lv ))
