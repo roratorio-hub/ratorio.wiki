@@ -44,7 +44,8 @@ wBukiAtk = GetWeaponAtk(w_STRDEX, w_BONUS, n_A_WeaponType, n_A_WeaponLV, n_A_Wea
 - STRペナルティ = Max(0, Math.floor(武器ATK * 2 / 3) - Math.floor( Power( Math.floor(STR合計値/10), 2 ) * 4 / 武器Lv ))
 - 武器固有ATK = Math.floor( 武器ATK * (100 + 武器Lv * 10)/100 )
 - 基礎武器ATK = Max(0, 武器固有ATK - STRペナルティ)
-- 過剰精錬適用後ATK = 基礎武器ATK + 過剰精錬加算値　※十分なDEXが振ってあれば最小、最大、平均は等しいのでここでは簡略表示している
+- 過剰精錬適用後ATK = 基礎武器ATK + 過剰精錬加算値
+  - ※十分なDEXが振ってあれば最小、最大、平均は等しいのでここでは簡略表示している
 - 実武器ATK = Math.floor( ( 過剰精錬適用後ATK + STR合計値 + STRボーナス + 精錬ATK ) * (100% + 土符強化%) )
 - サイズ補正済みATK = Math.floor( 実武器ATK * サイズ補正% )
 - 武器攻撃力増加済みATK = Math.floor( サイズ補正済みATK * (100% + 武器攻撃力増加%) )
