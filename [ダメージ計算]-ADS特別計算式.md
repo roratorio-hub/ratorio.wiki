@@ -434,7 +434,7 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 
 ## ApplyElementRatio() @head.js:21563
 
-- 属性相性適用後 武器ATK = Math.floor( 一般特化適用済み武器ATK * 属性倍率 )
+- 属性相性適用後 武器ATK = Math.floor( 一般特化・物理ダメUP適用済み武器ATK * 属性倍率 )
 
 <details>
 
