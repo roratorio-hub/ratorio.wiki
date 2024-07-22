@@ -115,6 +115,27 @@ for (idx = 0; idx < wpnAtkArray.length; idx++) {
 ```
 </details>
 
+# GetWeaponAtk() @head.js:20738
+
+- 装備効果適用済みATK = 武器攻撃力増加済みATK + 装備効果によるATK増加値
+
+<details>
+
+```
+// 追加ダメージ計算
+g_appliedAppendDamage = (appendDamageRate > 0);
+if (appendDamageRate > 0) {
+	for (idx = 0; idx < wpnAtkArray.length; idx++) {
+		atkWork = ApplyElementRatio(mobData, wpnAtkArray[idx], appendDamageElement);
+		atkWork = ROUNDDOWN(atkWork * appendDamageRate / 100);
+		wpnAtkArray[idx] += atkWork;
+	}
+}
+
+```
+</details>
+
+
 # calc() @head.js:19873
 
 - なし
@@ -267,7 +288,7 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 
 # ApplyPhysicalSpecializeMonster() @head.js:21864
 
-- 種族特化適用済み武器ATK = 武器攻撃力増加済みATK * (100% + 人間形特化%)
+- 種族特化適用済み武器ATK = 装備効果適用済みATK * (100% + 人間形特化%)
 - サイズ特化適用済み武器ATK = 種族特化適用済み武器ATK  * (100% + サイズ特化%)
 - 属性特化適用済み武器ATK = サイズ特化適用済み武器ATK  * (100% + 属性特化%)
 - 一般特化適用済み武器ATK = 属性特化適用済み武器ATK  * (100% + 一般特化%)
