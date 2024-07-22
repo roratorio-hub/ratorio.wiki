@@ -544,6 +544,8 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 
 # BattleCalc999Body() @head.js:900
 
+- なし
+
 <details>
 
 ```
