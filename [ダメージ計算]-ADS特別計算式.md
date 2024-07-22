@@ -619,11 +619,35 @@ case SKILL_ID_ACID_DEMONSTRATION:
 
 # 基礎魔法ダメージ算出
 
-## StAllCalc() @foot.js:4964
+## StAllCalc() @foot.js:4934
 
 <details>
 
 ```
+var w= Math.floor(n_A_INT / 7);
+// statusMatk = n_A_INT + Math.floor((w * w + n_A_LUK) / 3 + n_A_DEX / 5);
+statusMatk = n_A_INT + Math.floor((w * w * 5 + n_A_DEX * 3 + n_A_LUK * 5) / 15);
+var wLEFT = 0;
+if(n_Nitou) wLEFT = n_A_Weapon2LV_seirenATK;
+var weaponMatk = n_tok[88] + n_A_WeaponLV_seirenATK + wLEFT;
+
+//----------------------------------------------------------------
+// 「性能カスタマイズ」の、効果
+//----------------------------------------------------------------
+confval = g_objCharaConfCustomAtk.GetConf(CCharaConfCustomAtk.CONF_ID_WEAPON_MATK);
+if (confval != 0) {
+	weaponMatk = confval * 5 + n_A_WeaponLV_seirenATK + wLEFT;
+}
+
+if(n_A_WeaponType == 10 || (17 <= n_A_WeaponType && n_A_WeaponType <= 21)) weaponMatk -= n_A_WeaponLV_seirenATK;
+if(EquipNumSearch(897) && (GetHigherJobSeriesID(n_A_JOB) == 14 || GetLowerJobSeriesID(n_A_JOB) == 44)) weaponMatk += 90 * EquipNumSearch(897);
+
+//----------------------------------------------------------------
+// 計算した結果をキャラクターデータに保存
+//----------------------------------------------------------------
+charaData[CHARA_DATA_INDEX_STATUS_MATK] = statusMatk;
+charaData[CHARA_DATA_INDEX_WEAPON_MATK] = weaponMatk;
+
 n_A_MATK = [0,0,0];
 
 if(charaData[CHARA_DATA_INDEX_WEAPON_MATK] >= 1){
