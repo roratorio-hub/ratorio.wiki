@@ -619,6 +619,83 @@ case SKILL_ID_ACID_DEMONSTRATION:
 
 # 基礎魔法ダメージ算出
 
+## StAllCalc() @foot.js:4964
+
+<details>
+
+```
+n_A_MATK = [0,0,0];
+
+if(charaData[CHARA_DATA_INDEX_WEAPON_MATK] >= 1){
+	var wPENA = Math.floor(charaData[CHARA_DATA_INDEX_WEAPON_MATK] * 2 / 3) - Math.floor(Math.floor(n_A_INT / 5) * Math.floor(n_A_INT / 5) / n_A_WeaponLV);
+	if(wPENA <0) wPENA = 0;
+	n_A_MATK[0] = Math.floor((charaData[CHARA_DATA_INDEX_WEAPON_MATK] * 5 + n_A_DEX * (n_A_WeaponLV * 2 + 12)) / 15) - wPENA;
+	n_A_MATK[2] = Math.floor(charaData[CHARA_DATA_INDEX_WEAPON_MATK] * (100 + 10 * n_A_WeaponLV) / 100) - wPENA;
+	if(n_A_MATK[0] > n_A_MATK[2]) n_A_MATK[0] = n_A_MATK[2];
+
+	// リコグナイズドスペル効果
+	if (UsedSkillSearch(SKILL_ID_RECOGNIZED_SPELL)) {
+		n_A_MATK[0] = n_A_MATK[1] = n_A_MATK[2];
+	}
+	else if (TimeItemNumSearch(TIME_ITEM_ID_CELINENO_BROACH_AKURYONO_ITONO_TEBUKURO)) {
+		n_A_MATK[0] = n_A_MATK[1] = n_A_MATK[2];
+	}
+
+	n_A_MATK[0] += n_A_WeaponLV_Minplus;
+	n_A_MATK[2] += n_A_WeaponLV_Maxplus;
+	if(n_A_WeaponType == 10 || (17 <= n_A_WeaponType && n_A_WeaponType <= 21)){
+		n_A_MATK[0] -= n_A_WeaponLV_Minplus;
+		n_A_MATK[2] -= n_A_WeaponLV_Maxplus;
+	}
+	if(n_A_MATK[0] <0) n_A_MATK[0] = 0;
+}
+
+// 特性ステータス対応
+ApplySpecStatusModifyMATK(charaData, n_tok);
+
+n_A_MATK[0] += charaData[CHARA_DATA_INDEX_STATUS_MATK];
+n_A_MATK[2] += charaData[CHARA_DATA_INDEX_STATUS_MATK];
+BK_n_A_MATK = [0,0,0];
+BK_n_A_MATK[0] = n_A_MATK[0];
+BK_n_A_MATK[2] = n_A_MATK[2];
+
+if(!(533 <= n_A_ActiveSkill && n_A_ActiveSkill <= 536)){
+
+	if (TimeItemNumSearch(TIME_ITEM_ID_IORNE_STUFF) == 0) {
+
+		// 魔法力増幅効果
+		if(UsedSkillSearch(SKILL_ID_MAHORYOKU_ZOFUKU)){
+			n_A_MATK[0] = Math.floor(n_A_MATK[0] * (1+ 0.05 * UsedSkillSearch(SKILL_ID_MAHORYOKU_ZOFUKU)));
+			n_A_MATK[2] = Math.floor(n_A_MATK[2] * (1+ 0.05 * UsedSkillSearch(SKILL_ID_MAHORYOKU_ZOFUKU)));
+		}
+		else {
+			if (TimeItemNumSearch(TIME_ITEM_ID_OWLDUKENO_SILKHAT_AMPLV6)) {
+				n_A_MATK[0] = Math.floor(n_A_MATK[0] * 1.3);
+				n_A_MATK[2] = Math.floor(n_A_MATK[2] * 1.3);
+			}
+			else if (TimeItemNumSearch(TIME_ITEM_ID_OWLDUKENO_SILKHAT_AMPLV4)) {
+				n_A_MATK[0] = Math.floor(n_A_MATK[0] * 1.2);
+				n_A_MATK[2] = Math.floor(n_A_MATK[2] * 1.2);
+			}
+			else if (TimeItemNumSearch(TIME_ITEM_ID_OWLDUKENO_SILKHAT_AMPLV2)) {
+				n_A_MATK[0] = Math.floor(n_A_MATK[0] * 1.1);
+				n_A_MATK[2] = Math.floor(n_A_MATK[2] * 1.1);
+			}
+		}
+	}
+}
+
+n_Heal_MATK[0] = n_A_MATK[0];
+n_Heal_MATK[2] = n_A_MATK[2];
+n_Heal_MATK[1] = Math.floor((n_A_MATK[0] + n_A_MATK[2]) / 2);
+n_A_MATK[0] += n_tok[100];
+n_A_MATK[2] += n_tok[100];
+BK_n_A_MATK[0] += n_tok[100];
+BK_n_A_MATK[2] += n_tok[100];
+n_A_MATK[1] = Math.floor((n_A_MATK[0] + n_A_MATK[2]) / 2);
+```
+</details>
+
 ## ApplyMagicalSpecializeMonster() @head.js:11003
 
 - S.Matk適用後ダメージ = Math.floor( 最終MATK * (100% + S.Matk%) )
