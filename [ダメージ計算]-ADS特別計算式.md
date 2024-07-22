@@ -166,6 +166,7 @@ charaData[CHARA_DATA_INDEX_STATUS_ATK] = statusAtk;
 
 # calc() @head.js:19930
 
+- 素手ATK * 念鎧に対するダメージ減衰
 
 <details>
 
@@ -193,29 +194,7 @@ else if (psycoFix > 0) {
 	charaStatusAtk = Math.floor(charaData[CHARA_DATA_INDEX_STATUS_ATK] * (100 + psycoFix) / 100.0)
 }
 
-
-
-//----------------------------------------------------------------
-//
-// 【ＡＴＫ計算】修練ＡＴＫの算出
-//
-//----------------------------------------------------------------
-
-// 下記のデータ格納に統合
-
-
-
-
-
-// ★★★★★★★★★★★★★★★★
-// ★
-// ★ 戦闘計算情報用意
-// ★
-// ★★★★★★★★★★★★★★★★
-
 battleCalcInfo.statusAtk = charaStatusAtk;
-battleCalcInfo.masteryAtk = TYPE_SYUUREN(mobData, attackMethodConfArray, false);
-battleCalcInfo.masteryAtkLeft = TYPE_SYUUREN(mobData, attackMethodConfArray, true);
 ```
 </details>
 
