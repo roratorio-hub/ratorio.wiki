@@ -453,11 +453,62 @@ function ApplyElementRatio(mobData, wpnAtk, elmId){
 
 # ApplyResistElement() @head.js:12020
 
-- サイズ耐性適用後ダメージ = Math.floor( S.Matk適用後ダメージ * (100% - サイズ耐性) )
-- 一般耐性適用後ダメージ = Math.floor( サイズ耐性適用後ダメージ * (100% - 一般耐性) )
-- 属性耐性・物理耐性適用後ダメージ = Math.floor( 一般耐性適用後ダメージ * (100% - 属性耐性% - 物理耐性%) )
-- 魔法ダメージ = Math.floor( 属性耐性・物理耐性適用後ダメージ * (100% - 属性MOB耐性%) )
+- サイズ耐性適用後 武器ATK = Math.floor( 属性相性適用後 武器ATK * (100% - サイズ耐性) )
+- 一般耐性適用後 武器ATK = Math.floor( 一般耐性適用後 武器ATK * (100% - 一般耐性) )
+- 属性耐性・物理耐性適用後 武器ATK = Math.floor( 属性耐性・物理耐性適用後 武器ATK * (100% - 属性耐性% - 物理耐性%) )
+- 属性MOB耐性適用後 武器ATK = Math.floor( 属性耐性・物理耐性適用後 武器ATK * (100% - 属性MOB耐性%) )
 
+<details>
+
+```
+function ApplyResistElement(mobData, dmg) {
+
+	var wX = 0;
+	var bufLv = 0;
+
+	// 敵が対プレイヤーの場合、対プレイヤー設定欄のサイズ耐性を適用
+	if(mobData[0] == MONSTER_ID_PLAYER) {
+		// ドラム族は小型なので注意
+		if (IsDoramJob(n_A_JOB)) {
+			wX += n_B_TAISEI[MOB_CONF_PLAYER_ID_KOGATA_TAISEI];
+		}
+		else {
+			wX += n_B_TAISEI[MOB_CONF_PLAYER_ID_CHUGATA_TAISEI];
+		}
+	}
+	dmg -= ROUNDDOWN(dmg * wX / 100);
+
+	wX = 0;
+	// 敵が対プレイヤーの場合、対プレイヤー設定欄の一般モンスター耐性を適用
+	if(mobData[0] == MONSTER_ID_PLAYER) {
+		wX += n_B_TAISEI[MOB_CONF_PLAYER_ID_IPPAN_MONSTER_TAISEI];
+	}
+	dmg -= ROUNDDOWN(dmg * wX / 100);
+
+	wX = 0;
+	// 敵が対プレイヤーの場合、対プレイヤー設定欄の属性耐性を適用
+	if(mobData[0] == MONSTER_ID_PLAYER){
+
+		wX += n_B_TAISEI[MOB_CONF_PLAYER_ID_MU_ZOKUSEI_TAISEI + n_A_Weapon_zokusei];
+
+		// さらに、物理耐性も適用
+		if(n_Enekyori == 0 || n_Enekyori == 1) {
+			wX += n_B_TAISEI[MOB_CONF_PLAYER_ID_BUTSURI_TAISEI];
+		}
+	}
+	dmg -= ROUNDDOWN(dmg * wX / 100);
+
+	wX = 0;
+	// 敵が対プレイヤーの場合、対プレイヤー設定欄の属性モンスター耐性を適用
+	if(mobData[0] == MONSTER_ID_PLAYER) {
+		wX += n_B_TAISEI[MOB_CONF_PLAYER_ID_ZOKUSEI_MONSTER_TAISEI];
+	}
+	dmg -= ROUNDDOWN(dmg * wX / 100);
+
+	return dmg;
+}
+```
+</details>
 
 # BattleCalc999Body() @head.js:800
 
