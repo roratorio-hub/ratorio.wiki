@@ -53,6 +53,63 @@ wBukiAtk = GetWeaponAtk(w_STRDEX, w_BONUS, n_A_WeaponType, n_A_WeaponLV, n_A_Wea
 <details>
 
 ```
+// STRペナルティを算出
+strPenalty = Math.max(0, Math.floor(armsAtk * 2 / 3) - Math.floor(Math.pow(Math.floor(strdex / 10), 2) * 4 / armsLv));
+
+// 武器固有ATKの算出
+armsAtkActual = Math.floor(armsAtk * (100 + 10 * armsLv) / 100);
+
+// 基礎武器ATKの算出（STRペナルティ込み）
+wpnAtkBase = Math.max(0, armsAtkActual - strPenalty);
+
+// マキシマイズパワーが有効の場合は、最小＝最大＝基礎武器ATKで固定
+if (UsedSkillSearch(SKILL_ID_MAXIMIZE_POWER) > 0 || g_confDataNizi[CCharaConfNizi.CONF_ID_MAXIMIZE_POWER] > 0) {
+	wpnAtkArray[0] = wpnAtkBase;
+	wpnAtkArray[2] = wpnAtkBase;
+}
+
+//--------------------------------
+// 過剰精錬ATKの追加
+//--------------------------------
+if (IsEffectiveExceededRefinedAtkArms(armsType)) {
+	wpnAtkArray[0] += exRefineAtkMin;
+	wpnAtkArray[2] += exRefineAtkMax;
+}
+
+//--------------------------------
+// 武器ATK（平均）の算出
+//--------------------------------
+wpnAtkArray[1] = (wpnAtkArray[0] + wpnAtkArray[2]) / 2;
+
+//----------------------------------------------------------------
+// 実武器ATKの算出
+//----------------------------------------------------------------
+for (idx = 0; idx < wpnAtkArray.length; idx++) {
+
+	// STR攻撃力、STRボーナスを追加
+	wpnAtkArray[idx] += strdex + strBonus;
+
+	// 範囲補正
+	wpnAtkArray[idx] = Math.max(0, wpnAtkArray[idx]);
+
+	// 精錬ATKを追加
+	wpnAtkArray[idx] += refineAtk;
+
+	// 土符の効果を追加
+	wpnAtkArray[idx] += Math.floor(wpnAtkArray[idx] * tsuchifuAtkRate / 100);
+
+	// GX用攻撃力の場合はここまで
+	if (bGX) {
+		continue;
+	}
+
+	// サイズ補正を適用
+	wpnAtkArray[idx] = Math.floor(wpnAtkArray[idx] * sizeModify);
+
+	// アイテム特性「武器攻撃力＋○○％」を適用
+	// （実測検証の誤差から、サイズ補正を適用し切り捨てた後で、適用される模様）
+	wpnAtkArray[idx] = Math.floor(wpnAtkArray[idx] * (100 + n_tok[ITEM_SP_WEAPON_ATK_UP]) / 100);
+}
 ```
 </details>
 
