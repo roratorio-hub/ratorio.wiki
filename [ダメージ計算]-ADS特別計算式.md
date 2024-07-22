@@ -116,7 +116,7 @@ for (idx = 0; idx < wpnAtkArray.length; idx++) {
 
 # calc() @head.js:19873
 
-- 最終ATK = 武器攻撃力増加済みATK
+- なし
 
 <details>
 
