@@ -512,6 +512,9 @@ function ApplyResistElement(mobData, dmg) {
 
 # BattleCalc999Body() @head.js:800
 
+- 素手・武器合計ATK = 属性MOB耐性適用後 武器ATK + 素手ATK
+- P.Atk適用後 ATK = 素手・武器合計ATK * (100% + P.Atk)
+
 <details>
 
 ```
