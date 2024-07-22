@@ -266,6 +266,11 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 
 # ApplyPhysicalSpecializeMonster() @head.js:21864
 
+- 種族特化適用済み武器ATK = 武器攻撃力増加済みATK * (100% + 人間形特化%)
+- サイズ特化適用済み武器ATK = 種族特化適用済み武器ATK  * (100% + サイズ特化%)
+- 属性特化適用済み武器ATK = サイズ特化適用済み武器ATK  * (100% + 属性特化%)
+- 一般特化適用済み武器ATK = 属性特化適用済み武器ATK  * (100% + 一般特化%)
+
 <details>
 
 ```
@@ -350,6 +355,7 @@ return Math.floor(dmg);
 
 ```
 </details>
+
 
 
 # BattleCalc999Body() @head.js:743
