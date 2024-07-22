@@ -750,6 +750,71 @@ function ApplyMagicalSpecializeMonster(charaData, specData, mobData, dmg) {
 ```
 </details>
 
+## ApplyMagicalSpecializeMonster20211117() @head.js:11177
+
+<details>
+
+```
+function ApplyMagicalSpecializeMonster20211117(charaData, specData, mobData, dmg) {
+	var idxChar = 0;
+	var dmgResult = 0;
+	var patternStr = "";
+
+	// 特定したパターン "04251637" でのみ計算する
+	dmgResult = dmg;
+	patternStr = "04251637";
+
+	for (idxChar = 0; idxChar < patternStr.length; idxChar++) {
+
+		switch (patternStr.charAt(idxChar)) {
+
+		case "0":
+			// 魔法攻撃で与えるダメージ＋○○％
+			dmgResult = ApplyMagicalSpecializeMonsterMod20211014SubMagicalDamageUp(charaData, specData, mobData, dmgResult);
+			break;
+
+		case "1":
+			// スパイダーウェブ状態系のダメージ強化倍率の適用
+			dmgResult = ApplyMagicalSpecializeMonsterMod20211014SubSpiderWebModify(charaData, specData, mobData, dmgResult);
+			break;
+
+		case "2":
+			// 地域特化
+			dmgResult = ApplyMagicalSpecializeMonsterMod20211014SubSpecializeMap(charaData, specData, mobData, dmgResult);
+			break;
+
+		case "3":
+			// 種族特化
+			dmgResult = ApplyMagicalSpecializeMonsterMod20211014SubSpecializeRace(charaData, specData, mobData, dmgResult);
+			break;
+
+		case "4":
+			// サイズ特化
+			dmgResult = ApplyMagicalSpecializeMonsterMod20211014SubSpecializeSize(charaData, specData, mobData, dmgResult);
+			break;
+
+		case "5":
+			// 属性特化
+			dmgResult = ApplyMagicalSpecializeMonsterMod20211014SubSpecializeMonsterElement(charaData, specData, mobData, dmgResult);
+			break;
+
+		case "6":
+			// 属性魔法特化
+			dmgResult = ApplyMagicalSpecializeMonsterMod20211014SubSpecializeMagicElement(charaData, specData, mobData, dmgResult);
+			break;
+
+		case "7":
+			// ボス／一般特化
+			dmgResult = ApplyMagicalSpecializeMonsterMod20211014SubSpecializeBossType(charaData, specData, mobData, dmgResult);
+			break;
+
+		}
+	}
+
+	return dmgResult;
+}
+```
+</details>
 
 ## ApplyResistElement() @head.js:12020
 
