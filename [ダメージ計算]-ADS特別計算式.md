@@ -1,6 +1,8 @@
 解析中
 
-# calc() @head.js:19722
+# 基礎物理ダメージ算出
+
+## calc() @head.js:19722
 
 - サイズ補正%
 - STRボーナス = Math.floor( Power( Math.floor( STR合計値 / 10 ), 2 ) / 3 )
@@ -25,7 +27,7 @@ w_BONUS = Math.floor(w_BONUS * w_BONUS / 3);
 ```
 </details>
 
-# calc() @head.js:19792
+## calc() @head.js:19792
 
 - 精錬ATK
   - Lv3: 精錬1あたりATK5
@@ -40,7 +42,7 @@ wBukiAtk = GetWeaponAtk(w_STRDEX, w_BONUS, n_A_WeaponType, n_A_WeaponLV, n_A_Wea
 ```
 </details>
 
-# GetWeaponAtk() @head.js:20450
+## GetWeaponAtk() @head.js:20450
 
 - STRペナルティ = Max(0, Math.floor(武器ATK * 2 / 3) - Math.floor( Power( Math.floor(STR合計値/10), 2 ) * 4 / 武器Lv ))
 - 武器固有ATK = Math.floor( 武器ATK * (100 + 武器Lv * 10)/100 )
@@ -115,7 +117,7 @@ for (idx = 0; idx < wpnAtkArray.length; idx++) {
 ```
 </details>
 
-# GetWeaponAtk() @head.js:20738
+## GetWeaponAtk() @head.js:20738
 
 - 装備効果適用済みATK = 武器攻撃力増加済みATK + 装備効果によるATK増加値
 
@@ -136,7 +138,7 @@ if (appendDamageRate > 0) {
 </details>
 
 
-# calc() @head.js:19873
+## calc() @head.js:19873
 
 - なし
 
@@ -162,7 +164,7 @@ battleCalcInfo.atkUnitArrayWug[0] = BK_n_A_DMG_Wolf.slice(0, 3);
 ```
 </details>
 
-# StAllCalc() @foot.js:1415
+## StAllCalc() @foot.js:1415
 
 - 素手ATK = Math.floor( STR + DEX/5 + LUK/3 )
 
@@ -186,7 +188,7 @@ charaData[CHARA_DATA_INDEX_STATUS_ATK] = statusAtk;
 ```
 </details>
 
-# calc() @head.js:19930
+## calc() @head.js:19930
 
 - 念属性相性適用後 素手ATK = 素手ATK * 念鎧に対するダメージ減衰
 
@@ -220,7 +222,7 @@ battleCalcInfo.statusAtk = charaStatusAtk;
 ```
 </details>
 
-# calc() @head.js:20158
+## calc() @head.js:20158
 
 - なし
 
@@ -242,7 +244,7 @@ battleCalcResultAll = BattleCalc999(battleCalcInfo, charaData, specData, mobData
 ```
 </details>
 
-# BattleCalc999() @head.js:605
+## BattleCalc999() @head.js:605
 
 - なし
 
@@ -256,7 +258,7 @@ for (idx = 0; idx < battleCalcInfoArray.length; idx++) {
 ```
 </details>
 
-# BattleCalc999Body() @head.js:693
+## BattleCalc999Body() @head.js:693
 
 - なし
 
@@ -286,7 +288,7 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 
 </details>
 
-# ApplyPhysicalSpecializeMonster() @head.js:21864
+## ApplyPhysicalSpecializeMonster() @head.js:21864
 
 - 種族特化適用済み武器ATK = 装備効果適用済みATK * (100% + 人間形特化%)
 - サイズ特化適用済み武器ATK = 種族特化適用済み武器ATK  * (100% + サイズ特化%)
@@ -378,7 +380,7 @@ return Math.floor(dmg);
 ```
 </details>
 
-# BattleCalc999Body() @head.js:743
+## BattleCalc999Body() @head.js:743
 
 - なし
 
@@ -430,7 +432,7 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 ```
 </details>
 
-# ApplyElementRatio() @head.js:21563
+## ApplyElementRatio() @head.js:21563
 
 - 属性相性適用後 武器ATK = Math.floor( 一般特化適用済み武器ATK * 属性倍率 )
 
@@ -473,7 +475,7 @@ function ApplyElementRatio(mobData, wpnAtk, elmId){
 ```
 </details>
 
-# ApplyResistElement() @head.js:12020
+## ApplyResistElement() @head.js:12020
 
 - サイズ耐性適用後 武器ATK = Math.floor( 属性相性適用後 武器ATK * (100% - サイズ耐性) )
 - 一般耐性適用後 武器ATK = Math.floor( 一般耐性適用後 武器ATK * (100% - 一般耐性) )
@@ -532,7 +534,7 @@ function ApplyResistElement(mobData, dmg) {
 ```
 </details>
 
-# BattleCalc999Body() @head.js:800
+## BattleCalc999Body() @head.js:800
 
 - 素手・武器合計ATK = 属性MOB耐性適用後 武器ATK + 素手ATK
 - P.Atk適用後 ATK = 素手・武器合計ATK * (100% + P.Atk)
@@ -564,7 +566,7 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 ```
 </details>
 
-# BattleCalc999Body() @head.js:900
+## BattleCalc999Body() @head.js:900
 
 - なし
 
@@ -579,7 +581,7 @@ dmgUnitArray[idxUnit] = BattleCalc999Core(
 ```
 </details>
 
-# BattleCalc999Core() @head.js:6214
+## BattleCalc999Core() @head.js:6214
 
 - 物理ダメージ = Math.floor( 最終ATK * (100% - ディフェンダー軽減率) )
 
@@ -615,7 +617,9 @@ case SKILL_ID_ACID_DEMONSTRATION:
 ```
 </details>
 
-# ApplyMagicalSpecializeMonster() @head.js:11003
+# 基礎魔法ダメージ算出
+
+## ApplyMagicalSpecializeMonster() @head.js:11003
 
 - S.Matk適用後ダメージ = Math.floor( 最終MATK * (100% + S.Matk%) )
 
@@ -634,7 +638,7 @@ function ApplyMagicalSpecializeMonster(charaData, specData, mobData, dmg) {
 </details>
 
 
-# ApplyResistElement() @head.js:12020
+## ApplyResistElement() @head.js:12020
 
 - サイズ耐性適用後ダメージ = Math.floor( S.Matk適用後ダメージ * (100% - サイズ耐性) )
 - 一般耐性適用後ダメージ = Math.floor( サイズ耐性適用後ダメージ * (100% - 一般耐性) )
@@ -693,7 +697,9 @@ function ApplyResistElement(mobData, dmg) {
 ```
 </details>
 
-# BattleCalc999Core @head.js:6270
+# ADSダメージ算出
+
+## BattleCalc999Core @head.js:6270
 
 - VIT計算後ダメージ = ( 物理ダメージ + 魔法ダメージ ) * 0.14 * ヒット数 * 敵VIT
 - 最終ダメージ = ( VIT計算後ダメージ - ( 除算DEF + 減算DEF + 除算MDEF + 減算MDEF )) / 2 / ヒット数
@@ -731,7 +737,7 @@ function ApplyResistElement(mobData, dmg) {
 ```
 </details>
 
-# ApplyPhysicalDamageRatio() @head.js:22768
+## ApplyPhysicalDamageRatio() @head.js:22768
 
 - 遠距離適用後ダメージ = Math.floor( 最終ダメージ * (100% + 遠距離ダメージUP%) )
 
@@ -815,7 +821,7 @@ function ApplyPhysicalDamageRatio(battleCalcInfo, charaData, specData, mobData, 
 ```
 </details>
 
-# ApplyRegistPVPNormal() @head.js:12149
+## ApplyRegistPVPNormal() @head.js:12149
 
 - 人間形耐性適用後ダメージ = Math.floor( 遠距離適用後ダメージ * (100% - 人間形耐性%) )
 - 遠距離耐性適用後ダメージ = Math.floor( 人間形耐性適用後ダメージ * (100% - 遠距離耐性%) )
@@ -854,7 +860,7 @@ function ApplyRegistPVPNormal(mobData, dmg) {
 ```
 </details>
 
-# ApplyPhysicalSkillDamageRatioChange @head.js:26065
+## ApplyPhysicalSkillDamageRatioChange @head.js:26065
 
 - LA適用後ダメージ = 遠距離耐性適用後ダメージ * レックスエーテルナ効果の有無
 - EC適用後ダメージ = Math.floor( LA適用後ダメージ * (100% - エナジーコート%) )
@@ -918,7 +924,7 @@ function ApplyPhysicalSkillDamageRatioChange(battleCalcInfo, charaData, specData
 ```
 </details>
 
-# ApplyElementRatio() @head.js:21563
+## ApplyElementRatio() @head.js:21563
 
 - 属性相性適用後ダメージ = Math.floor( YEサーバーダメージ * 属性倍率 )
 
