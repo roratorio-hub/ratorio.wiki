@@ -140,23 +140,36 @@ battleCalcInfo.atkUnitArrayWug[0] = BK_n_A_DMG_Wolf.slice(0, 3);
 ```
 </details>
 
+# StAllCalc() @foot.js:1415
 
-# calc() @head.js:19930
+- 素手ATK = Math.floor( STR + DEX/5 + LUK/3 )
+
 <details>
 
 ```
-//----------------------------------------------------------------
-//
-// 【ＡＴＫ計算】素手ATKの計算
-//
-// 2020年1月 スキル調整に伴う変更？
-// 素手 ATK に、強制無属性倍率がかかるようになった模様
-// 結果として、念属性へのダメージが減少
-// 修練にはかからない模様
-// テコン系の属性付与は、暖かい風扱いで、素手にも属性がかかるので、計算の対象にならない
-// （強制無属性スキルでも同様なので、攻撃属性ではなく、付与状態で判定するようにしている）
-//
-//----------------------------------------------------------------
+// ＳＴＲ依存武器
+default:
+	statusAtk = n_A_STR + n_A_DEX / 5 + n_A_LUK / 3;
+	break;
+}
+
+statusAtk = Math.floor(statusAtk);
+
+// ＧＸ反動ダメージ用ＡＴＫ
+statusAtkGX = statusAtk;
+statusAtkGX += ROUNDDOWN(statusAtkGX * zokusei[n_A_BodyZokusei * 10 +1][0] / 100);
+
+// 計算した結果をキャラクターデータに保存
+charaData[CHARA_DATA_INDEX_STATUS_ATK] = statusAtk;
+```
+</details>
+
+# calc() @head.js:19930
+
+
+<details>
+
+```
 var charaStatusAtk = 0;
 var psycoFix = 0;
 
