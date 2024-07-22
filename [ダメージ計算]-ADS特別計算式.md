@@ -358,6 +358,8 @@ return Math.floor(dmg);
 
 # BattleCalc999Body() @head.js:743
 
+- なし
+
 <details>
 
 ```
