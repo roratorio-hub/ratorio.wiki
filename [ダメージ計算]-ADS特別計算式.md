@@ -49,6 +49,7 @@ wBukiAtk = GetWeaponAtk(w_STRDEX, w_BONUS, n_A_WeaponType, n_A_WeaponLV, n_A_Wea
 - 実武器ATK = Math.floor( ( 過剰精錬適用後ATK + STR合計値 + STRボーナス + 精錬ATK ) * (100% + 土符強化%) )
 - サイズ補正済みATK = Math.floor( 実武器ATK * サイズ補正% )
 - 武器攻撃力増加済みATK = Math.floor( サイズ補正済みATK * (100% + 武器攻撃力増加%) )
+- 属性物理攻撃力+%　※ひとまず棚上げ
 
 <details>
 
