@@ -166,7 +166,7 @@ charaData[CHARA_DATA_INDEX_STATUS_ATK] = statusAtk;
 
 # calc() @head.js:19930
 
-- 素手ATK * 念鎧に対するダメージ減衰
+- 念属性相性適用後 素手ATK = 素手ATK * 念鎧に対するダメージ減衰
 
 <details>
 
