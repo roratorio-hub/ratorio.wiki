@@ -28,6 +28,7 @@ w_BONUS = Math.floor(w_BONUS * w_BONUS / 3);
 # calc() @head.js:19792
 
 - 精錬ATK
+  - Lv3: 精錬1あたりATK5
 
 <details>
 
