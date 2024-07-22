@@ -395,8 +395,6 @@ default:
 	break;
 }
 
-
-
 //----------------------------------------------------------------
 //
 // 対象の属性耐性の適用（対プレイヤー、オラティオ系）
@@ -407,23 +405,6 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 		dmgUnitArray[idxUnit][idx] = ApplyResistElement(mobData, dmgUnitArray[idxUnit][idx]);
 	}
 }
-
-
-
-//----------------------------------------------------------------
-//
-// 左手武器ATKの基礎補正
-//
-//----------------------------------------------------------------
-if (bLeft) {
-	for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-		for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-			dmgUnitArray[idxUnit][idx] = Math.floor(dmgUnitArray[idxUnit][idx] * 0.75);
-		}
-	}
-}
-
-
 
 //----------------------------------------------------------------
 //
@@ -436,10 +417,6 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 	}
 }
 
-
-
-// 特性ステータス対応
-
 //----------------------------------------------------------------
 //
 // P.Atk によるダメージ増幅
@@ -451,8 +428,6 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 	}
 }
 
-
-
 //----------------------------------------------------------------
 //
 // 修練ＡＴＫの加算
@@ -461,22 +436,6 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
 		dmgUnitArray[idxUnit][idx] += battleCalcInfo.masteryAtk;
-	}
-}
-
-
-
-//----------------------------------------------------------------
-//
-// ○○の怒り系によるＡＴＫ増加効果
-// （この処理があるため、先行するダメージ計算処理を後回しにできない）
-//
-//----------------------------------------------------------------
-var pow = GetIkariPow(mobData);
-
-for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-		dmgUnitArray[idxUnit][idx] = Math.floor(dmgUnitArray[idxUnit][idx] * pow / 100);
 	}
 }
 ```
