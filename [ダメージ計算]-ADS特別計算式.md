@@ -199,6 +199,9 @@ battleCalcInfo.statusAtk = charaStatusAtk;
 </details>
 
 # calc() @head.js:20158
+
+- なし
+
 <details>
 
 ```
@@ -218,6 +221,9 @@ battleCalcResultAll = BattleCalc999(battleCalcInfo, charaData, specData, mobData
 </details>
 
 # BattleCalc999() @head.js:605
+
+- なし
+
 <details>
 
 ```
@@ -230,21 +236,17 @@ for (idx = 0; idx < battleCalcInfoArray.length; idx++) {
 
 # BattleCalc999Body() @head.js:693
 
+- なし
+
 <details>
 
 ```
-//--------------------------------
-// 暫定復元処理
-//--------------------------------
 n_A_ActiveSkill = battleCalcInfo.skillId;
 n_A_ActiveSkillLV = battleCalcInfo.skillLv;
 n_A_DMG = battleCalcInfo.atkUnitArrayWpn[0].slice();
 n_A_CriATK = battleCalcInfo.atkUnitArrayCri[0].slice();
 BK_n_A_DMG_Wolf = battleCalcInfo.atkUnitArrayWug[0].slice();
-
 dmgUnitArray = [n_A_DMG, n_A_CriATK];
-
-
 
 //----------------------------------------------------------------
 //
@@ -257,144 +259,9 @@ for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
 	}
 }
 
-
-
-//----------------------------------------------------------------
-//
-// スパイダーウェブ効果の適用
-//
-//----------------------------------------------------------------
-if (!bLeft) {
-	var wBaiA = GetSpiderWebDamageRatio();
-
-	if (wBaiA != 0) {
-		for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-			for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-				dmgUnitArray[idxUnit][idx] = Math.floor(dmgUnitArray[idxUnit][idx] * (100 + wBaiA) / 100);
-			}
-		}
-	}
-}
-
-
-
-//----------------------------------------------------------------
-//
-// 属性倍率の適用
-//
-//----------------------------------------------------------------
-switch (n_A_ActiveSkill) {
-
-// 属性相性無視スキル
-case SKILL_ID_CART_REVOLUTION:
-case SKILL_ID_ASHURA_HAOKEN:
-case SKILL_ID_ASHURA_HAOKEN_SPKOTEI:
-case SKILL_ID_ACID_DEMONSTRATION:
-case SKILL_ID_ISSEN:
-case SKILL_ID_ISSEN_MAX:
-case SKILL_ID_FIRE_EXPANSION:
-
-// TODO :苦無バグ
-//	case SKILL_ID_KUNAI_NAGE:
-
-	// TODO: 強制無属性の処理はあっているのか？
-	n_A_Weapon_zokusei = ELM_ID_VANITY;
-	break;
-
-default:
-	for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-		for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-			dmgUnitArray[idxUnit][idx] = ApplyElementRatio(mobData, dmgUnitArray[idxUnit][idx], n_A_Weapon_zokusei);
-		}
-	}
-	break;
-}
-
-
-
-//----------------------------------------------------------------
-//
-// 対象の属性耐性の適用（対プレイヤー、オラティオ系）
-//
-//----------------------------------------------------------------
-for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-		dmgUnitArray[idxUnit][idx] = ApplyResistElement(mobData, dmgUnitArray[idxUnit][idx]);
-	}
-}
-
-
-
-//----------------------------------------------------------------
-//
-// 左手武器ATKの基礎補正
-//
-//----------------------------------------------------------------
-if (bLeft) {
-	for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-		for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-			dmgUnitArray[idxUnit][idx] = Math.floor(dmgUnitArray[idxUnit][idx] * 0.75);
-		}
-	}
-}
-
-
-
-//----------------------------------------------------------------
-//
-// 素手ＡＴＫの加算
-//
-//----------------------------------------------------------------
-for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-		dmgUnitArray[idxUnit][idx] += Math.floor(battleCalcInfo.statusAtk / (bLeft ? 2 : 1));
-	}
-}
-
-
-
-// 特性ステータス対応
-
-//----------------------------------------------------------------
-//
-// P.Atk によるダメージ増幅
-//
-//----------------------------------------------------------------
-for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-		dmgUnitArray[idxUnit][idx] = ApplyPAtkAmplify(dmgUnitArray[idxUnit][idx]);
-	}
-}
-
-
-
-//----------------------------------------------------------------
-//
-// 修練ＡＴＫの加算
-//
-//----------------------------------------------------------------
-for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-		dmgUnitArray[idxUnit][idx] += battleCalcInfo.masteryAtk;
-	}
-}
-
-
-
-//----------------------------------------------------------------
-//
-// ○○の怒り系によるＡＴＫ増加効果
-// （この処理があるため、先行するダメージ計算処理を後回しにできない）
-//
-//----------------------------------------------------------------
-var pow = GetIkariPow(mobData);
-
-for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
-	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
-		dmgUnitArray[idxUnit][idx] = Math.floor(dmgUnitArray[idxUnit][idx] * pow / 100);
-	}
-}
 ```
+
+
 </details>
 
 # BattleCalc999Body() @head.js:900
@@ -523,6 +390,131 @@ function ApplyResistElement(mobData, dmg) {
 }
 ```
 </details>
+
+# BattleCalc999Body() @head.js:743
+
+<details>
+
+```
+//----------------------------------------------------------------
+//
+// 属性倍率の適用
+//
+//----------------------------------------------------------------
+switch (n_A_ActiveSkill) {
+
+// 属性相性無視スキル
+case SKILL_ID_CART_REVOLUTION:
+case SKILL_ID_ASHURA_HAOKEN:
+case SKILL_ID_ASHURA_HAOKEN_SPKOTEI:
+case SKILL_ID_ACID_DEMONSTRATION:
+case SKILL_ID_ISSEN:
+case SKILL_ID_ISSEN_MAX:
+case SKILL_ID_FIRE_EXPANSION:
+
+// TODO :苦無バグ
+//	case SKILL_ID_KUNAI_NAGE:
+
+	// TODO: 強制無属性の処理はあっているのか？
+	n_A_Weapon_zokusei = ELM_ID_VANITY;
+	break;
+
+default:
+	for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
+		for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
+			dmgUnitArray[idxUnit][idx] = ApplyElementRatio(mobData, dmgUnitArray[idxUnit][idx], n_A_Weapon_zokusei);
+		}
+	}
+	break;
+}
+
+
+
+//----------------------------------------------------------------
+//
+// 対象の属性耐性の適用（対プレイヤー、オラティオ系）
+//
+//----------------------------------------------------------------
+for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
+	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
+		dmgUnitArray[idxUnit][idx] = ApplyResistElement(mobData, dmgUnitArray[idxUnit][idx]);
+	}
+}
+
+
+
+//----------------------------------------------------------------
+//
+// 左手武器ATKの基礎補正
+//
+//----------------------------------------------------------------
+if (bLeft) {
+	for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
+		for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
+			dmgUnitArray[idxUnit][idx] = Math.floor(dmgUnitArray[idxUnit][idx] * 0.75);
+		}
+	}
+}
+
+
+
+//----------------------------------------------------------------
+//
+// 素手ＡＴＫの加算
+//
+//----------------------------------------------------------------
+for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
+	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
+		dmgUnitArray[idxUnit][idx] += Math.floor(battleCalcInfo.statusAtk / (bLeft ? 2 : 1));
+	}
+}
+
+
+
+// 特性ステータス対応
+
+//----------------------------------------------------------------
+//
+// P.Atk によるダメージ増幅
+//
+//----------------------------------------------------------------
+for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
+	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
+		dmgUnitArray[idxUnit][idx] = ApplyPAtkAmplify(dmgUnitArray[idxUnit][idx]);
+	}
+}
+
+
+
+//----------------------------------------------------------------
+//
+// 修練ＡＴＫの加算
+//
+//----------------------------------------------------------------
+for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
+	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
+		dmgUnitArray[idxUnit][idx] += battleCalcInfo.masteryAtk;
+	}
+}
+
+
+
+//----------------------------------------------------------------
+//
+// ○○の怒り系によるＡＴＫ増加効果
+// （この処理があるため、先行するダメージ計算処理を後回しにできない）
+//
+//----------------------------------------------------------------
+var pow = GetIkariPow(mobData);
+
+for (idxUnit = 0; idxUnit < dmgUnitArray.length; idxUnit++) {
+	for (idx = 0; idx < dmgUnitArray[idxUnit].length; idx++) {
+		dmgUnitArray[idxUnit][idx] = Math.floor(dmgUnitArray[idxUnit][idx] * pow / 100);
+	}
+}
+```
+</details>
+
 
 # BattleCalc999Core @head.js:6270
 
