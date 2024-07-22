@@ -630,7 +630,7 @@ case SKILL_ID_ACID_DEMONSTRATION:
   - 武器固有MATK が 0 の場合は 0
   - 武器種が弓,銃の場合は過剰精錬ボーナスが無い
 - SPL適用後素手MATK = 素手MATK + SPL * 5
-- 合計MATK = 最小武器MATK + SPL適用後素手MATK
+- 合計MATK = 最大武器MATK + SPL適用後素手MATK
 - 最終MATK = 合計MATK + 装備MATK加算値
 
 <details>
