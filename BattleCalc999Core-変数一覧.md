@@ -4,7 +4,7 @@
 
 - g_bDefinedDamageIntervals : boolean  
 設置スキルの場合は true を指定する  
-その場合は
+その場合は  
 n_Delay[5] // ダメージ発生間隔  
 n_Delay[6] // オブジェクト生存期間  
 も合わせて指定すること
