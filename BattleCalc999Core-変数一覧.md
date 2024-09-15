@@ -18,11 +18,5 @@ n_Delay[6] // オブジェクト生存期間
 - battleCalcInfo.parentSkillId : int  
 親スキルの追撃として子スキルが呼び出される場合に指定する  
 追撃が無いスキルの場合は undefined が渡される  
-```
-// 例：初撃 400% + 追撃 100% のスキルの場合
-if (battleCalcInfo.parentSkillId === undefined) {
- wbairitu = 400;
-} else {
- wbairitu = 100;
-}
-```
+ただし追撃を呼び出すためには別途 BattleCalc999() の該当箇所で  
+bCommonAppend を true にする必要がある
