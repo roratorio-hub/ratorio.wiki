@@ -19,3 +19,5 @@
 `git switch this-is-local-branch`
 
 `git merge pr-499`
+
+![image](https://github.com/user-attachments/assets/b5445f5f-d0cc-4a98-baf3-6c8bb88761a9)
