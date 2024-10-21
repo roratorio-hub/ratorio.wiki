@@ -1,14 +1,20 @@
 # PRを検証する
 
-> git fetch origin pull/[PR番号]/head:[任意のローカルブランチ名]
+> git fetch <どのリポジトリの> <どのPRを>:[どんなローカルブランチに取り込む]
 
 例：git fetch origin pull/499/head:pr-499
+
+- `origin` = クローン元となったリポジトリの
+- `pull/499/head` = Pull Request #499 の最新のコミットを含む状態を
+- `pr-499` = ローカルの pr-499 ブランチとして取り込む
 
 ![image](https://github.com/user-attachments/assets/11f507e3-77f0-4142-ac50-68e1881f53b2)
 
 > git switch [任意のローカルブランチ名]
 
 例：git switch pr-499
+
+- `pr-499` = ローカルの pr-499 ブランチに切り替える
 
 ![image](https://github.com/user-attachments/assets/e5fb65ba-06c0-497b-9a8c-cd99b1f61570)
 
