@@ -32,3 +32,5 @@
 ![image](https://github.com/user-attachments/assets/9e90290d-d242-4a4c-b540-c34c22f7c5c3)
 ![image](https://github.com/user-attachments/assets/61c9c144-7f84-4a25-a8da-c89d0e825b55)
 
+git管理に移行される前の履歴は追えませんが
+例えば「このダメージ計算式はいつ確認・更新されたのか」などを確認する場合が考えられます。
