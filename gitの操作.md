@@ -24,3 +24,11 @@
 > git merge pr-499
 
 ![image](https://github.com/user-attachments/assets/b5445f5f-d0cc-4a98-baf3-6c8bb88761a9)
+
+# コードがいつ更新されたか調べる
+
+> git blame <ファイル名> -L <開始行>:<終了行>
+
+![image](https://github.com/user-attachments/assets/9e90290d-d242-4a4c-b540-c34c22f7c5c3)
+![image](https://github.com/user-attachments/assets/61c9c144-7f84-4a25-a8da-c89d0e825b55)
+
