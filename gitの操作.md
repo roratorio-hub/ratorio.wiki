@@ -27,7 +27,7 @@
 
 # コードがいつ更新されたか調べる
 
-> git blame <ファイル名> -L <開始行>:<終了行>
+> git blame <ファイル名> -L <開始行>,<終了行>
 
 ![image](https://github.com/user-attachments/assets/9e90290d-d242-4a4c-b540-c34c22f7c5c3)
 ![image](https://github.com/user-attachments/assets/61c9c144-7f84-4a25-a8da-c89d0e825b55)
