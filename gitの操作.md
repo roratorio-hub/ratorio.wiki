@@ -40,3 +40,13 @@
 
 git管理に移行される前の履歴は追えませんが
 例えば「このダメージ計算式はいつ確認・更新されたのか」などを確認する場合が考えられます。
+
+# コミットを取り消す
+
+直前のコミットを打ち消すがファイルの変更内容はそのままにする場合
+> git reset --soft HEAD^
+
+直前のコミットを打ち消しファイルの変更内容も元に戻す場合
+> git reset --hard HEAD^
+
+![image](https://github.com/user-attachments/assets/6368ca30-5cfb-42a3-ad8b-1fc5f11cdf23)
