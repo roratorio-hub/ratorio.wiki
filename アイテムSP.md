@@ -1,3 +1,4 @@
+## 概要
 ROラトリオHUBでは、カード、エンチャント、装備が持つ特殊能力をアイテムSPと呼称しています。
 アイテムSPは [roro/m/js/item.h.js](https://raw.githubusercontent.com/roratorio-hub/ratorio/refs/heads/master/roro/m/js/item.h.js) の EnumItemSpId によって識別されます。
 
@@ -20,6 +21,13 @@ ROラトリオHUBでは、カード、エンチャント、装備が持つ特殊
 
 これらの能力は能力発動フラグと論理和を取ることが可能です。
 例えば「精錬値が1上がる度に」「STRを加算する」を表現するアイテムSPコードは 100000 + 001 = 100001 となります。
+
+## 発動中のアイテムSP
+
+発動中のアイテムSP効果はグローバル変数の n_tok 配列に格納されます。
+例えばノックバック無効は `if (n_tok[ITEM_SP_NEVER_KNOCK_BACK] !== 0)` でチェック可能です。
+
+## 注意
 
 javascript の制約により 9007199254740991 を超えるアイテムSPコードは Number 型として安全に扱えません。
 そのため「超越段階が◯以上の時に」を表現する場合は BigInt 型として扱う必要があります。
