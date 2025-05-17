@@ -1,7 +1,7 @@
 ROラトリオHUBでは、カード、エンチャント、装備が持つ特殊能力をアイテムSPと呼称しています。
-アイテムSPはアイテムSPコードによって識別されます。
+アイテムSPは [roro/m/js/item.h.js](https://raw.githubusercontent.com/roratorio-hub/ratorio/refs/heads/master/roro/m/js/item.h.js) の EnumItemSpId によって識別されます。
 
-### アイテムSPコード表
+### EnumItemSpId 表
 |開始|終了|意味|
 |---|---|---|
 |000|999|基本能力|
