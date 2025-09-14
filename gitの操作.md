@@ -1,3 +1,18 @@
+# ロールバックする
+
+まずユーザー向けリポジトリのロールバック
+```
+git switch gh-pages
+git reset --hard HEAD^
+git push --force origin gh-pages
+```
+つぎにソースリポジトリのロールバック
+```
+git switch master
+git reset --hard {任意のコミットハッシュ}
+git push --force origin master
+```
+
 # PRを検証する
 
 > git fetch <どのリポジトリの> <どのPRを>:[どんなローカルブランチに取り込む]
