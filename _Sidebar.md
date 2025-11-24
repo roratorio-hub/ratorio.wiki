@@ -1,11 +1,11 @@
 <details open><summary>利用者向け</summary>
 
 - [カードの調べ方](card)
-- [支援・パッシブスキルの設定](buff-skill)
-- [時限効果の設定（覇王や真理など）](buff-temporary)
+- [支援・パッシブスキルの設定](buff_skill)
+- [時限効果の設定（覇王や真理など）](buff_temporary)
 - [オートスペルの設定](autospell)
-- [支援アイテムの設定（エクラージュなど）](buff-item)
-- [外部ツール連携](external-tool)
+- [支援アイテムの設定（エクラージュなど）](buff_item)
+- [外部ツール連携](external_tool)
 </details>
 <details><summary>開発者向け</summary>
 
