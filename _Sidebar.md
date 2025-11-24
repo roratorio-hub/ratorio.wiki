@@ -5,7 +5,8 @@
 - [時限効果の設定（覇王や真理など）](buff_temporary)
 - [オートスペルの設定](autospell)
 - [支援アイテムの設定（エクラージュなど）](buff_item)
-- [外部ツール連携](external_tool)
+- [外部ツール（RODB）](external_rodb)
+- [外部ツール（公式スキルツリー）](external_skill_tree)
 </details>
 <details><summary>開発者向け</summary>
 
