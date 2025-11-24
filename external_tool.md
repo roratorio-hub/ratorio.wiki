@@ -1,6 +1,6 @@
-# RODB:ラグナロクオンラインWebブラウザ拡張
+# 外部ツール連携
 
-## 概要
+## RODB:ラグナロクオンラインWebブラウザ拡張
 
 ラグナロクオンライン公式サイトに表示される情報に様々な付加価値を付けてくれるツールです  
 ブラウザに読み込まれた後の情報を加工・操作しているので公式サイトに負担を掛けません
@@ -18,7 +18,7 @@
 
 開発：m10i さん
 
-## 使い方
+### 使い方
 
 1. [ラグナロクオンライン公式サイト](https://ragnarokonline.gungho.jp/)にログインしている状態で「キャラクター連動」をクリックします  
 ![image](https://github.com/user-attachments/assets/d0779550-7aad-4055-bde8-914f02c933d8)
@@ -30,16 +30,7 @@
 3. ボタンが緑色に変化したら「ROラトリオHubへ転送」をクリックします
 ![image](https://github.com/user-attachments/assets/e35b39f8-b715-4efd-9d9f-b2506abdeef3)
 
-## 不具合情報
-
-- バージョン 0.1.0  
-インクイジターのデータをラトリオHUBに連携することが出来ない事象を確認しています。
-2024/10/15のラトリオHUB側のパッチで暫定対処済みです。
-https://github.com/ragnarok-online-japan/translator/issues/1
-
-# RO公式ツール：スキルツリー
-
-## 概要
+## RO公式ツール：スキルツリー
 
 ラグナロクオンライン公式サイトで提供されているシミュレーションツールです  
 キャラクター連動機能からスキルをインポートする機能や  
@@ -49,7 +40,7 @@ https://github.com/ragnarok-online-japan/translator/issues/1
 情報をエクスポートすることが出来ません  
 例：オートバーサク
 
-## 使い方
+### 使い方
 
 1. [RO公式ツール スキルツリー](https://rotool.gungho.jp/character_skill_tree/)にアクセスします  
 ![image](https://github.com/user-attachments/assets/24ccd7d5-3986-4ea7-a6eb-55dfd53e9ced)
