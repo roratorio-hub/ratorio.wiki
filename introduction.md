@@ -2,8 +2,8 @@
 [ROラトリオHUB](https://roratorio-hub.github.io/ratorio) は [ラグナロクオンライン](https://ragnarokonline.gungho.jp/) のダメージ計算機です。  
 ステータスや装備を設定してモンスターに与えるダメージの変化をシミュレーション出来ます。  
 難敵を攻略したり装備を新調したりするときに利用してください。  
-<img width="25%" src="https://ragnarokonline.gungho.jp/special/fankit/assets/img/npc/player-support/npc_insurer_lady.png">
-<img width="25%" src="https://ragnarokonline.gungho.jp/special/fankit/assets/img/job2/magician/job2_mg_014.png">
+<img width="30%" src="https://ragnarokonline.gungho.jp/special/fankit/assets/img/npc/player-support/npc_insurer_lady.png">
+<img width="30%" src="https://ragnarokonline.gungho.jp/special/fankit/assets/img/job2/magician/job2_mg_014.png">
 
 ## 画面説明
 <img width="60%" src="https://github.com/user-attachments/assets/9e966493-65ca-40be-941a-7a900874244e" />
