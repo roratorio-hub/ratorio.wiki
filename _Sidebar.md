@@ -25,4 +25,5 @@
 - [ランダムオプションの定義](ランダムオプションの定義)
 - [浮動小数点演算の考察](floating_point_number)
 - [ページ読み込み速度の推移](loading_speed)
+- [セーブデータサンプル](savedata_version)
 </details>
