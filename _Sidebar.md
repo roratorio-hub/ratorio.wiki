@@ -26,4 +26,5 @@
 - [浮動小数点演算の考察](floating_point_number)
 - [ページ読み込み速度の推移](loading_speed)
 - [セーブデータサンプル](savedata_version)
+- [基礎ダメージ計算式](damage_calc)
 </details>
