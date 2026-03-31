@@ -65,7 +65,7 @@
 ### job.yaml
 
 TypeScript側 では mig.job.dat.js で定義された職コードではなくjob.yaml で定義された職コードを使う  
-職コードは降順で採番していけばOK  
+職コードは昇順で採番していけばOK  
 
 ```
 - id: JT_SPIRIT_HANDLER
