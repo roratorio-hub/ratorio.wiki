@@ -27,4 +27,5 @@
 - [ページ読み込み速度の推移](loading_speed)
 - [セーブデータサンプル](savedata_version)
 - [基礎ダメージ計算式](damage_calc)
+- [職業の定義](job_description)
 </details>
