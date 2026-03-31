@@ -1,9 +1,13 @@
 # 職業の定義
-mig.job.dat.jsにて
 
-現時点ではHP/SP/ASPDなどの基本性能や未実装スキルなどが多く残されているため  
-職データが完成するまでは配列の更新作業が発生する  
-挿入位置の誤りを避けるため一旦配列を展開してから更新しまた配列に戻すことをおすすめ
+元々は mig.job.h.js と mig.job.dat.js で管理されてましたが
+将来的な構造改革を意識して
+一部の機能を yaml と TypeScript に移しています。
+
+まだ移行が完了していませんので
+いま職業周りを触るときは js と ts の両面を意識する必要があります。
+
+### mig.job.dat.js
 
 ```
 #スピリットハンドラー
@@ -57,3 +61,24 @@ mig.job.dat.jsにて
     ]
 ],
 ```
+
+### job.yaml
+
+TypeScript側 では mig.job.dat.js で定義された職コードではなくjob.yaml で定義された職コードを使う  
+職コードは降順で採番していけばOK  
+
+```
+- id: JT_SPIRIT_HANDLER
+  id_num: 4308
+  name: Spirit Handler
+```
+
+### jobUtil.ts
+
+mig.job.dat.js で定義されている職コードと job.yaml で定義されている職コードの中間テーブルの役割を持つ  
+job.yaml 側の職コードの冒頭にある `JT_` は識別子なので記述しない  
+
+```
+"SPIRIT_HANDLER": { id: 85 },
+```
+
