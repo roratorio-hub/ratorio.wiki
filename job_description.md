@@ -39,6 +39,39 @@ CGlobalConstManager.DefineEnum(
 );
 ```
 
+### mig.job.h.js
+
+BaseLvタイプとJobLvタイプが定義されている.
+これらを応用して転生フラグや職業タイプを判定することができる.
+
+```
+CGlobalConstManager.DefineEnum(
+	"BaseExpTableId",
+	[
+		"BASE_EXP_TABLE_ID_NORMAL",
+		"BASE_EXP_TABLE_ID_REINCANATED",
+	]
+);
+
+CGlobalConstManager.DefineEnum(
+	"JobExpTableId",
+	[
+		"JOB_EXP_TABLE_ID_NOVICE",
+		"JOB_EXP_TABLE_ID_NOVICE_REINCANATED",
+		"JOB_EXP_TABLE_ID_1ST",
+		"JOB_EXP_TABLE_ID_1ST_REINCANATED",
+		"JOB_EXP_TABLE_ID_2ND",
+		"JOB_EXP_TABLE_ID_2ND_REINCANATED",
+		"JOB_EXP_TABLE_ID_EXTRA_1ST",
+		"JOB_EXP_TABLE_ID_STAR_GRADIATOR",
+		"JOB_EXP_TABLE_ID_3RD",
+		"JOB_EXP_TABLE_ID_SUPER_NOVICE",
+		"JOB_EXP_TABLE_ID_SUMMONER",
+		"JOB_EXP_TABLE_ID_4TH",
+	]
+);
+```
+
 ### mig.job.dat.js
 
 ```
@@ -48,8 +81,8 @@ CGlobalConstManager.DefineEnum(
     [
         ["スピリットハンドラー","C5A3I3A1C4D4a2z3B8"] 
     ],
-    1,  # 本来はBaseExpテーブルIDだが {0=未転生, 1=転生} の2通りしか無いので転生フラグとして利用できる
-    11, # 本来はJobExpテーブルID. {0: ノビ, 1: 転生ノビ, 2: 1次, 3: 転生1次, 4: 2次, 5: 転生2次, 6: 忍者, 7: 拳聖, 8: 3次, 9: スパノビ, 10:猫, 11: 4次}
+    1,  # 本来はBaseExpTableIdだが転生フラグとして利用できる
+    11, # 本来はJobExpTableIdだが職業タイプとして利用できる.
     0,  # 所持重量補正
     [
         # 武器毎のASPD {0: 素手, 1: 短剣, 9:杖, 22:両手杖}
