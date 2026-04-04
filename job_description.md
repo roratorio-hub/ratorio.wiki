@@ -7,6 +7,38 @@
 まだ移行が完了していませんので
 いま職業周りを触るときは js と ts の両面を意識する必要があります。
 
+### CMigJobData.js
+
+mig.job.dat.js の配列の意味はここで定義されている
+
+```
+CGlobalConstManager.DefineEnum(
+	"EnumMigJobDataIndex",
+	[
+		"MIG_JOB_DATA_INDEX_ID",
+
+		"MIG_JOB_DATA_INDEX_NAME_KANA_ARRAY",
+
+		"MIG_JOB_DATA_INDEX_BASE_EXP_TABLE_ID",
+		"MIG_JOB_DATA_INDEX_JOB_EXP_TABLE_ID",
+		"MIG_JOB_DATA_INDEX_WEIGHT_BONUS",
+
+		"MIG_JOB_DATA_INDEX_WEAPON_ASPD_ARRAY",
+		"MIG_JOB_DATA_INDEX_JOB_BONUS_ARRAY",
+
+		"MIG_JOB_DATA_INDEX_HP_ARRAY",
+		"MIG_JOB_DATA_INDEX_SP_ARRAY",
+
+		"MIG_JOB_DATA_INDEX_LEARN_SKILL_ID_ARRAY",
+		"MIG_JOB_DATA_INDEX_PASSIVE_SKILL_ID_ARRAY",
+		"MIG_JOB_DATA_INDEX_ATTACK_SKILL_ID_ARRAY",
+		"MIG_JOB_DATA_INDEX_EQUIPABLE_EQUIP_FLAG_ARRAY",
+	],
+	0,
+	1
+);
+```
+
 ### mig.job.dat.js
 
 ```
