@@ -7,7 +7,7 @@
 
 ## ブラウザ設定
 
-本日実装されたAIラトリオをご利用いただくためにブラウザに以下の設定をしてください。
+AIラトリオをご利用いただくためにブラウザに以下の設定をしてください。
 - Chrome系（Chrome、Edge）**推奨**
   - アドレスバーに（chrome://flags/#enable-webgpu-developer-features）を入力
   - 「WebGPU Developer Features」または「WebXR/WebGPU Binding」を Enabled に変更
