@@ -1,8 +1,20 @@
 # AIラトリオ
 
+## 概要
 - AIモデルを使って推奨装備を提案する機能です。
 - AIモデルは利用者のブラウザキャッシュにダウンロードされるので外部サービスにデータは送信されません。
 - ブラウザ上でAIモデルを動かすためマシンパワーが必要です。動作しない場合は軽量モデルを選択してください。
+
+## ブラウザ設定
+
+本日実装されたAIラトリオをご利用いただくためにブラウザに以下の設定をしてください。
+- Chrome系（Chrome、Edge）**推奨**
+  - アドレスバーに（chrome://flags/#enable-webgpu-developer-features）を入力
+  - 「WebGPU Developer Features」または「WebXR/WebGPU Binding」を Enabled に変更
+- Firefox系
+  - デフォルトの状態で動作するはずですが動かなければ
+  - アドレスバーに（about:config）を入力
+  - 「dom.webgpu.enabled」が false なら true に変更
 
 ## 利用の流れ
 
