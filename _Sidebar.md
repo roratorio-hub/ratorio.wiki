@@ -8,6 +8,7 @@
 - [支援アイテムの設定（エクラージュなど）](buff_item)
 - [被ダメージ計算](received_damage)
 - [セーブデータの共有方法](sharing_savedata)
+- [AIラトリオ](ai_generated_suggestions)
 - [外部ツール（RODB）](external_rodb)
 - [外部ツール（公式スキルツリー）](external_skill_tree)
 </details>
