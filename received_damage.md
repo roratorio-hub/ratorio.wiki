@@ -25,5 +25,7 @@
 
 ---
 参考
+- [いぐるのブログ | MOBスキル対策まとめ](https://ro-eagle.hatenablog.com/entry/2025/10/26/172110)
+- [【RO】しがないソーサラーのメモ帳 | Mレイオブジェネシスの威力と範囲について【20211120】](https://siarodiary.blog.fc2.com/blog-entry-534.html)
 - [【RO】しがないソーサラーのメモ帳 | デミフレイヤさんのテトラボルテックス【20230610】](https://siarodiary.blog.fc2.com/blog-entry-679.html)
 - [UNKnown+ | ベテルを抱えるmemo](http://gypsynurse.blog28.fc2.com/blog-entry-1253.html)
