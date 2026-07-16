@@ -22,3 +22,8 @@
 |テトラボルテックス(ベテルギウス)|20,000|無|
 |Mレイオブジェネシス|16,000|聖|
 |マレフィックノヴァ|2,500～3,500|無|
+
+---
+参考
+- [【RO】しがないソーサラーのメモ帳 | デミフレイヤさんのテトラボルテックス【20230610】](https://siarodiary.blog.fc2.com/blog-entry-679.html)
+- [UNKnown+ | ベテルを抱えるmemo](http://gypsynurse.blog28.fc2.com/blog-entry-1253.html)
