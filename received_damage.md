@@ -29,3 +29,4 @@
 - [【RO】しがないソーサラーのメモ帳 | Mレイオブジェネシスの威力と範囲について【20211120】](https://siarodiary.blog.fc2.com/blog-entry-534.html)
 - [【RO】しがないソーサラーのメモ帳 | デミフレイヤさんのテトラボルテックス【20230610】](https://siarodiary.blog.fc2.com/blog-entry-679.html)
 - [UNKnown+ | ベテルを抱えるmemo](http://gypsynurse.blog28.fc2.com/blog-entry-1253.html)
+- [RO丼（あどにすさん） | マレフィックノヴァ検証](https://ro-mastodon.puyo.jp/web/statuses/116726029078168659)
